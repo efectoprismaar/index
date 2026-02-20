@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Metodología de Estudio | Curso para Secundaria</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --primary: #6C3BFF;
+    --secondary: #9B6BFF;
+    --accent: #FFD93D;
+    --dark: #0F0A1E;
+    --card-bg: #1A1035;
+    --text: #E8E0FF;
+    --muted: #9E8FBF;
+  }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Segoe UI', system-ui, sans-serif; background: var(--dark); color: var(--text); overflow-x: hidden; }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; width: 100%; z-index: 100;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 1rem 2rem;
+    background: rgba(15,10,30,0.85); backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(108,59,255,0.2);
+  }
+  .logo { font-size: 1.2rem; font-weight: 800; color: var(--accent); letter-spacing: -0.5px; }
+  .nav-cta {
+    background: var(--primary); color: #fff; border: none;
+    padding: 0.5rem 1.4rem; border-radius: 50px; font-weight: 700;
+    cursor: pointer; transition: transform .2s, background .2s; text-decoration: none; font-size: .9rem;
+  }
+  .nav-cta:hover { background: var(--secondary); transform: scale(1.05); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh; display: flex; align-items: center; justify-content: center;
+    text-align: center; padding: 7rem 1.5rem 4rem;
+    background: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(108,59,255,0.35) 0%, transparent 70%);
+    position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: ''; position: absolute; inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%236C3BFF' fill-opacity='0.07'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    pointer-events: none;
+  }
+  .hero-badge {
+    display: inline-block; background: rgba(108,59,255,0.25); border: 1px solid rgba(108,59,255,0.5);
+    color: var(--secondary); padding: .35rem 1rem; border-radius: 50px;
+    font-size: .85rem; font-weight: 600; margin-bottom: 1.5rem; letter-spacing: .5px;
+  }
+  .hero h1 {
+    font-size: clamp(2.2rem, 6vw, 4rem); font-weight: 900; line-height: 1.1;
+    margin-bottom: 1.2rem; letter-spacing: -1px;
+  }
+  .hero h1 span { color: var(--accent); }
+  .hero p {
+    font-size: clamp(1rem, 2.5vw, 1.2rem); color: var(--muted);
+    max-width: 550px; margin: 0 auto 2.5rem; line-height: 1.7;
+  }
+  .hero-cta {
+    display: inline-block; background: var(--accent); color: var(--dark);
+    padding: 1rem 2.5rem; border-radius: 50px; font-weight: 800;
+    font-size: 1.1rem; text-decoration: none; transition: transform .2s, box-shadow .2s;
+    box-shadow: 0 0 30px rgba(255,217,61,0.3);
+  }
+  .hero-cta:hover { transform: translateY(-3px); box-shadow: 0 0 45px rgba(255,217,61,0.5); }
+  .hero-sub { margin-top: 1.2rem; font-size: .85rem; color: var(--muted); }
+  .floating-shapes span {
+    position: absolute; border-radius: 50%; opacity: .15; pointer-events: none;
+    animation: float 6s ease-in-out infinite;
+  }
+  .floating-shapes span:nth-child(1) { width:200px; height:200px; background:var(--primary); top:10%; left:5%; animation-delay:0s; }
+  .floating-shapes span:nth-child(2) { width:120px; height:120px; background:var(--accent); top:60%; right:8%; animation-delay:2s; }
+  .floating-shapes span:nth-child(3) { width:80px; height:80px; background:var(--secondary); bottom:15%; left:20%; animation-delay:4s; }
+  @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-20px)} }
+
+  /* SECTIONS */
+  section { padding: 5rem 1.5rem; }
+  .container { max-width: 1000px; margin: 0 auto; }
+  .section-label { color: var(--secondary); font-weight: 700; font-size: .85rem; letter-spacing: 2px; text-transform: uppercase; margin-bottom: .75rem; }
+  .section-title { font-size: clamp(1.6rem, 4vw, 2.4rem); font-weight: 900; margin-bottom: 1rem; letter-spacing: -.5px; }
+  .section-title span { color: var(--accent); }
+  .section-sub { color: var(--muted); font-size: 1rem; line-height: 1.7; max-width: 580px; }
+
+  /* APRENDE */
+  #aprende { background: var(--card-bg); }
+  .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.5rem; margin-top: 3rem; }
+  .skill-card {
+    background: rgba(255,255,255,0.03); border: 1px solid rgba(108,59,255,0.2);
+    border-radius: 16px; padding: 2rem; transition: transform .3s, border-color .3s, box-shadow .3s;
+    position: relative; overflow: hidden;
+  }
+  .skill-card::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    background: linear-gradient(90deg, var(--primary), var(--accent));
+    transform: scaleX(0); transform-origin: left; transition: transform .3s;
+  }
+  .skill-card:hover { transform: translateY(-6px); border-color: rgba(108,59,255,0.5); box-shadow: 0 20px 40px rgba(108,59,255,0.15); }
+  .skill-card:hover::before { transform: scaleX(1); }
+  .skill-icon { font-size: 2.5rem; margin-bottom: 1rem; }
+  .skill-card h3 { font-size: 1.1rem; font-weight: 800; margin-bottom: .5rem; }
+  .skill-card p { color: var(--muted); font-size: .92rem; line-height: 1.6; }
+
+  /* PARA QUIEN */
+  #para-quien { text-align: center; }
+  .audience-box {
+    background: linear-gradient(135deg, rgba(108,59,255,0.2), rgba(255,217,61,0.1));
+    border: 1px solid rgba(108,59,255,0.3); border-radius: 20px;
+    padding: 3rem 2rem; margin-top: 3rem; max-width: 680px; margin-left: auto; margin-right: auto;
+  }
+  .audience-box p { font-size: 1.1rem; line-height: 1.8; color: var(--text); }
+  .audience-box strong { color: var(--accent); }
+  .tags { display: flex; flex-wrap: wrap; gap: .6rem; justify-content: center; margin-top: 1.8rem; }
+  .tag {
+    background: rgba(108,59,255,0.2); border: 1px solid rgba(108,59,255,0.4);
+    padding: .4rem 1rem; border-radius: 50px; font-size: .85rem; font-weight: 600; color: var(--secondary);
+  }
+
+  /* COMO FUNCIONA */
+  #como-funciona { background: var(--card-bg); }
+  .steps { display: flex; flex-direction: column; gap: 1.5rem; margin-top: 3rem; max-width: 640px; }
+  .step { display: flex; gap: 1.5rem; align-items: flex-start; }
+  .step-num {
+    width: 50px; height: 50px; min-width: 50px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 900; font-size: 1.1rem; color: #fff; box-shadow: 0 0 20px rgba(108,59,255,0.4);
+  }
+  .step-content h3 { font-size: 1.05rem; font-weight: 800; margin-bottom: .3rem; }
+  .step-content p { color: var(--muted); font-size: .92rem; line-height: 1.6; }
+
+  /* FORM */
+  #registro { text-align: center; background: radial-gradient(ellipse 70% 50% at 50% 100%, rgba(108,59,255,0.2) 0%, transparent 70%); }
+  .form-card {
+    background: var(--card-bg); border: 1px solid rgba(108,59,255,0.25);
+    border-radius: 24px; padding: 3rem 2.5rem; max-width: 520px; margin: 3rem auto 0;
+    box-shadow: 0 30px 60px rgba(0,0,0,0.4);
+  }
+  .form-group { margin-bottom: 1.2rem; text-align: left; }
+  .form-group label { display: block; font-size: .85rem; font-weight: 700; color: var(--secondary); margin-bottom: .4rem; letter-spacing: .5px; }
+  .form-group input, .form-group select {
+    width: 100%; padding: .8rem 1rem; border-radius: 10px;
+    background: rgba(255,255,255,0.05); border: 1px solid rgba(108,59,255,0.3);
+    color: var(--text); font-size: .95rem; outline: none; transition: border-color .2s;
+  }
+  .form-group input::placeholder { color: var(--muted); }
+  .form-group input:focus, .form-group select:focus { border-color: var(--primary); background: rgba(108,59,255,0.1); }
+  .form-group select option { background: var(--dark); }
+  .submit-btn {
+    width: 100%; padding: 1rem; background: linear-gradient(135deg, var(--primary), var(--secondary));
+    color: #fff; border: none; border-radius: 50px; font-size: 1.05rem; font-weight: 800;
+    cursor: pointer; transition: transform .2s, box-shadow .2s; margin-top: .5rem;
+    box-shadow: 0 10px 30px rgba(108,59,255,0.4);
+  }
+  .submit-btn:hover { transform: translateY(-2px); box-shadow: 0 15px 40px rgba(108,59,255,0.6); }
+  .form-note { font-size: .8rem; color: var(--muted); margin-top: 1rem; }
+  .success-msg {
+    display: none; background: rgba(108,59,255,0.2); border: 1px solid var(--primary);
+    border-radius: 12px; padding: 1.5rem; margin-top: 1rem; text-align: center;
+  }
+  .success-msg h3 { color: var(--accent); font-size: 1.2rem; margin-bottom: .5rem; }
+  .success-msg p { color: var(--muted); font-size: .9rem; }
+
+  /* FOOTER */
+  footer {
+    text-align: center; padding: 2rem 1.5rem;
+    border-top: 1px solid rgba(108,59,255,0.2); color: var(--muted); font-size: .85rem;
+  }
+  footer strong { color: var(--accent); }
+
+  /* FADE IN */
+  .fade-in { opacity: 0; transform: translateY(30px); transition: opacity .6s ease, transform .6s ease; }
+  .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+  @media(max-width:600px) {
+    .form-card { padding: 2rem 1.2rem; }
+    nav { padding: .8rem 1rem; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">📘 EstudioPro</div>
+  <a href="#registro" class="nav-cta">Inscribirme</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="floating-shapes">
+    <span></span><span></span><span></span>
+  </div>
+  <div class="container">
+    <div class="hero-badge">🎓 Curso para secundaria</div>
+    <h1>Aprendé a estudiar<br><span>de verdad.</span></h1>
+    <p>Dejá atrás el estrés de los exámenes. Descubrí métodos que funcionan, organizate mejor y alcanzá los resultados que querés.</p>
+    <a href="#registro" class="hero-cta">¡Quiero inscribirme!</a>
+    <p class="hero-sub">✅ Cupos limitados &nbsp;·&nbsp; Sin experiencia previa requerida</p>
+  </div>
+</section>
+
+<!-- QUE VAS A APRENDER -->
+<section id="aprende">
+  <div class="container fade-in">
+    <p class="section-label">Contenido del curso</p>
+    <h2 class="section-title">¿Qué vas a <span>aprender</span>?</h2>
+    <p class="section-sub">Tres pilares fundamentales para transformar tu forma de estudiar y obtener mejores resultados con menos estrés.</p>
+    <div class="skills-grid">
+      <div class="skill-card">
+        <div class="skill-icon">🗓️</div>
+        <h3>Organización del tiempo</h3>
+        <p>Aprendé a planificar tu semana de estudio, establecer prioridades y cumplir tus metas sin agobiarte.</p>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">📝</div>
+        <h3>Toma de apuntes efectiva</h3>
+        <p>Descubrí técnicas para registrar lo importante en clase, crear resúmenes útiles y aprovechar al máximo cada materia.</p>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">🎯</div>
+        <h3>Cómo preparar exámenes</h3>
+        <p>Strategies prácticas para encarar los exámenes con confianza: repaso activo, simulacros y manejo del estrés.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PARA QUIEN -->
+<section id="para-quien">
+  <div class="container fade-in">
+    <p class="section-label">¿Es para mí?</p>
+    <h2 class="section-title">Este curso es <span>para vos</span></h2>
+    <div class="audience-box">
+      <p>Si estás en la secundaria y sentís que <strong>estudiás mucho pero los resultados no acompañan</strong>, o que nunca nadie te enseñó cómo estudiar bien... este curso es exactamente lo que necesitás.</p>
+      <p style="margin-top:1rem;">No importa en qué año estés ni cómo te fue hasta ahora. Solo necesitás <strong>ganas de mejorar</strong>.</p>
+      <div class="tags">
+        <span class="tag">1° a 5° año</span>
+        <span class="tag">Sin conocimientos previos</span>
+        <span class="tag">100% práctico</span>
+        <span class="tag">A tu ritmo</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COMO FUNCIONA -->
+<section id="como-funciona">
+  <div class="container fade-in">
+    <p class="section-label">El proceso</p>
+    <h2 class="section-title">¿Cómo <span>funciona</span>?</h2>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-content">
+          <h3>Completá el formulario</h3>
+          <p>Registrate con tus datos en menos de un minuto. Sin complicaciones.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-content">
+          <h3>Recibí tu acceso</h3>
+          <p>Te enviamos por email toda la info para comenzar el curso: fechas, materiales y comunidad.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-content">
+          <h3>Transformá tu forma de estudiar</h3>
+          <p>Aplicá las técnicas en tu día a día y empezá a ver resultados reales desde la primera semana.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FORMULARIO -->
+<section id="registro">
+  <div class="container fade-in">
+    <p class="section-label">Sumate al curso</p>
+    <h2 class="section-title">¡Inscribite <span>ahora</span>!</h2>
+    <p class="section-sub" style="margin:0 auto;">Los cupos son limitados. Completá el formulario y asegurá tu lugar.</p>
+    <div class="form-card">
+      <div class="form-group">
+        <label>NOMBRE COMPLETO</label>
+        <input type="text" id="nombre" placeholder="Tu nombre y apellido">
+      </div>
+      <div class="form-group">
+        <label>EMAIL</label>
+        <input type="email" id="email" placeholder="tucorreo@ejemplo.com">
+      </div>
+      <div class="form-group">
+        <label>AÑO ESCOLAR</label>
+        <select id="anio">
+          <option value="" disabled selected>Seleccioná tu año</option>
+          <option>1° año</option>
+          <option>2° año</option>
+          <option>3° año</option>
+          <option>4° año</option>
+          <option>5° año</option>
+        </select>
+      </div>
+      <button class="submit-btn" onclick="submitForm()">¡Quiero mi lugar! 🚀</button>
+      <p class="form-note">🔒 Tu información está segura. No compartimos tus datos.</p>
+      <div class="success-msg" id="success">
+        <h3>🎉 ¡Ya estás adentro!</h3>
+        <p>Revisá tu casilla de correo en las próximas horas. ¡Nos vemos en el curso!</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2025 <strong>EstudioPro</strong> — Todos los derechos reservados.</p>
+  <p style="margin-top:.4rem;">Hecho con 💜 para estudiantes que quieren crecer</p>
+</footer>
+
+<script>
+  // Fade in on scroll
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.15 });
+  document.querySelectorAll('.fade-in').forEach(el => obs.observe(el));
+
+  // Form submit
+  function submitForm() {
+    const n = document.getElementById('nombre').value.trim();
+    const e = document.getElementById('email').value.trim();
+    const a = document.getElementById('anio').value;
+    if (!n || !e || !a) { alert('Por favor completá todos los campos.'); return; }
+    if (!e.includes('@')) { alert('Ingresá un email válido.'); return; }
+    document.getElementById('success').style.display = 'block';
+    document.querySelector('.submit-btn').disabled = true;
+    document.querySelector('.submit-btn').textContent = '✅ ¡Registrado!';
+  }
+</script>
+</body>
+</html>
